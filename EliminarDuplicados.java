@@ -1,24 +1,34 @@
-
-import java.util.Scanner;
-
+import java.util.*;
 
 public class EliminarDuplicados {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        int [] numeros = new int[10];
+        System.out.print("¿Cuántos números desea ingresar?: ");
+        int cantidad = scanner.nextInt();
 
-        System.out.println("Ingrese diez numeros ");
-        for(int i = 0 ; i < numeros.length ; i++){
+        int[] numeros = new int[cantidad];
+
+        for (int i = 0; i < cantidad; i++) {
+            System.out.print("Ingrese el número " + (i+1) + ": ");
             numeros[i] = scanner.nextInt();
         }
 
-
-        for(int i = 0; i< numeros.length; i++ ){
-            if(numeros[i] == numeros[i]){
-                
-            }
+        Set<Integer> sinDuplicados = new LinkedHashSet<>();
+        for (int numero : numeros) {
+            sinDuplicados.add(numero);
         }
+
+        int[] resultado = new int[sinDuplicados.size()];
+        int i = 0;
+        for (int numero : sinDuplicados) {
+            resultado[i++] = numero;
+        }
+
+        System.out.println("\n Array original: " + Arrays.toString(numeros));
+        System.out.println("Array sin duplicados: " + Arrays.toString(resultado));
+
         scanner.close();
     }
 }
+
